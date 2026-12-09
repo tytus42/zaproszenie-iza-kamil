@@ -419,6 +419,8 @@
   #slub .hand{font-size:28px!important;line-height:1.25}
   /* bez dzielenia wyrazów */
   .letter p,body *{-webkit-hyphens:manual!important;hyphens:manual!important}
+  /* szyld bez ramki */
+  .intro .sign,.intro.off .sign{border:0!important;box-shadow:none!important;animation:none!important;padding:0!important}
 
   /* ===== Brama: wtyczka do gniazdka ===== */
   .gate{position:fixed;inset:0;z-index:100;background:#08060e;overflow:hidden;touch-action:none;
@@ -835,8 +837,8 @@ const CFG={
     location:'ul. Kolejowa 163D, 05-092 Dziekanów Leśny',details:'Klimat domówki, basen, do rana.'},
   slub:{title:'Ślub cywilny Izy i Kamila',start:'20270618T110000Z',end:'20270618T113000Z',
     location:'Urząd Stanu Cywilnego, Rynek 21, 05-140 Serock',details:'Ceremonia trwa ok. 15 minut.'},
-  address:'ul. Kolejowa 163D, Dziekanów Leśny',
-  lat:null, lng:null   // współrzędne willi: wpisz, żeby Uber i Bolt trafiały co do metra
+  address:'Kolejowa 163D, 05-092 Łomianki',
+  lat:52.34372, lng:20.8609522   // Kolejowa 163D (wg targeo.pl) – sprawdź pinezkę
 };
 function gcal(e){ return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(e.title)+
   '&dates='+e.start+'/'+e.end+'&location='+encodeURIComponent(e.location)+'&details='+encodeURIComponent(e.details+'\n'+location.href.split('#')[0]); }
@@ -859,13 +861,17 @@ function ics(e,uid){
   $('uberLink').href='https://m.uber.com/ul/?action=setPickup&pickup=my_location&dropoff[formatted_address]='+addr+
     (has?'&dropoff[latitude]='+CFG.lat+'&dropoff[longitude]='+CFG.lng:'')+'&dropoff[nickname]='+encodeURIComponent('Domówka Iza & Kamil');
   const bolt=$('boltLink');
-  if(has){ bolt.href='bolt://ride?destination_lat='+CFG.lat+'&destination_lng='+CFG.lng; bolt.removeAttribute('target'); }
-  else{
-    bolt.href='https://bolt.eu/pl-pl/';
-    bolt.addEventListener('click',async ev=>{
-      try{ await navigator.clipboard.writeText(CFG.address); $('rideNote').textContent='Adres skopiowany. Wklej go w Bolt jako cel.'; $('rideNote').hidden=false; }catch(e){}
-    });
-  }
+  // Bolt nie ma oficjalnego linku z celem: kopiujemy adres i próbujemy otworzyć aplikację
+  const store=/iPhone|iPad|iPod/.test(navigator.userAgent)?'https://apps.apple.com/pl/app/bolt/id675033630':'https://play.google.com/store/apps/details?id=ee.mtakso.client';
+  bolt.href=store;
+  bolt.addEventListener('click',async ev=>{
+    ev.preventDefault();
+    try{ await navigator.clipboard.writeText(CFG.address); }catch(e){}
+    $('rideNote').textContent='Adres skopiowany: '+CFG.address+'. Jeśli Bolt nie ustawi celu sam, wklej go jako cel.'; $('rideNote').hidden=false;
+    let left=false; const onHide=()=>{ left=true; }; document.addEventListener('visibilitychange',onHide,{once:true});
+    location.href='bolt://ride?destination_lat='+CFG.lat+'&destination_lng='+CFG.lng;
+    setTimeout(()=>{ if(!left && document.visibilityState==='visible') location.href=store; },1600);
+  });
 })();
 (function(){
   if(Date.now()>new Date(CFG.deadline).getTime()) $('lateNote').hidden=false;
