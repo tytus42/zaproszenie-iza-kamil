@@ -409,6 +409,15 @@
   .letter .hi{font-family:'Tilt Neon',sans-serif!important;font-size:28px;color:#fff;text-align:left;text-shadow:0 0 8px #ff3fa4,0 0 18px rgba(255,63,164,.6);margin-bottom:10px}
   .letter .ask{color:#ffe9a8}
 
+  /* nagłówki sekcji drukowanymi literami */
+  h2{text-transform:uppercase;letter-spacing:.06em;font-size:30px}
+  #kiedy h2{--c:#b26bff}
+  .when{margin-top:0}
+  .place .hand{line-height:1.25}
+  .when-date,.when-sub{font-family:'Tilt Neon',sans-serif!important;font-size:28px!important;line-height:1.25;color:#f0e2ff!important;text-shadow:0 0 6px #b26bff,0 0 16px rgba(178,107,255,.7);margin:0}
+  .when .btn-row{margin-top:18px}
+  #slub .hand{font-size:28px!important;line-height:1.25}
+
   /* ===== Brama: wtyczka do gniazdka ===== */
   .gate{position:fixed;inset:0;z-index:100;background:#08060e;overflow:hidden;touch-action:none;
     transition:transform .9s cubic-bezier(.7,0,.2,1)}
@@ -488,6 +497,12 @@
       <p>Duże wyprzedzenie, ponieważ mamy nadzieję, że wszyscy mają jeszcze wolne kalendarze i wszystkim uda się być! Bardzo się cieszymy, że w końcu jest okazja by nasi najbliżsi się poznali&nbsp;❤️</p>
       <p class="ask">❗Bardzo prosimy o zaznaczenie obecności oraz preferencji %, pomoże nam to w zakupach i organizacji&nbsp;🫶🏽</p>
     </div>
+    </div>
+  </section>
+
+
+  <section id="kiedy">
+    <h2>Kiedy</h2>
     <div class="card when">
       <div class="when-date">sobota, 19 czerwca 2027</div>
       <div class="when-sub">od 18:00 do rana</div>
@@ -495,16 +510,14 @@
         <a class="btn ico-btn" id="gcalParty" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 18h6" /><path d="M16 2v3" /><path d="M19 15v6" /><path d="M21 11.5V5a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2h8.3" /><path d="M3 9h18" /><path d="M8 2v3" /></svg><span>Google</span></a>
         <a class="btn alt ico-btn" id="icsParty"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 18h6" /><path d="M16 2v3" /><path d="M19 15v6" /><path d="M21 11.5V5a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2h8.3" /><path d="M3 9h18" /><path d="M8 2v3" /></svg><span>iPhone / inne</span></a>
       </div>
-    </div>
   </section>
-
 
   <section id="miejsce">
     <h2>Gdzie</h2>
     <div class="card place">
       <div class="addr">
         <div class="hand" style="font-size:28px">ul. Kolejowa 163D</div>
-        <div>Dziekanów Leśny</div>
+        <div class="hand" style="font-size:28px">Dziekanów Leśny</div>
       </div>
       <div class="btn-row three">
         <a class="btn ico-btn" id="mapLink" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11" /></svg><span>Google Maps</span></a>
