@@ -519,6 +519,7 @@
   html body .tile:not(#x){align-items:center!important;grid-template-rows:auto!important}
   html body .tile .ico:not(#x){grid-row:1!important}
   html body .tile p:not(#x){grid-column:2!important;grid-row:1!important;margin:0!important;color:#ece6f6!important}
+  html body .pair-note:not(#x){font-size:14px!important;line-height:1.55!important;color:#a99fbd!important;margin:0 0 12px!important}
 </style>
 </head>
 <body>
@@ -654,7 +655,8 @@
           </div>
 
           <div>
-            <span class="q" style="font-weight:600;display:block;margin-bottom:8px">Kto przyjdzie z Tobą?</span>
+            <span class="q" style="font-weight:600;display:block;margin-bottom:6px">Kto przyjdzie z Tobą?</span>
+            <p class="pair-note">Przychodzicie we dwoje? Wystarczy, że jedna osoba wypełni formularz i doda drugą jako osobę towarzyszącą. Druga osoba nie musi go już wypełniać. Możecie też wypełnić go osobno, każde za siebie.</p>
             <div id="companions" class="companions"></div>
             <div class="add-row">
               <button type="button" class="add-btn" id="addAdult"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><line x1="19" x2="19" y1="8" y2="14" /><line x1="22" x2="16" y1="11" y2="11" /></svg><span>Dodaj osobę</span></button>
@@ -733,15 +735,13 @@ function addCompanion(type,data){
   box.innerHTML=`<div class="comp-head"><span class="comp-ico">${ICO[type]}</span><span class="comp-title">${child?'Dziecko':'Osoba towarzysząca'}</span>`+
     `<button type="button" class="comp-del" aria-label="Usuń">×</button></div>`+
     (child
-      ? `<div class="row2"><div><label class="f" for="cn${n}">Imię</label><input type="text" id="cn${n}" class="c-name"></div>`+
-        `<div><label class="f" for="ca${n}">Wiek</label><input type="text" inputmode="numeric" id="ca${n}" class="c-age"></div></div>`
+      ? `<div><label class="f" for="cn${n}">Imię</label><input type="text" id="cn${n}" class="c-name"></div>`
       : `<div><label class="f" for="cn${n}">Imię i nazwisko</label><input type="text" id="cn${n}" class="c-name" autocomplete="off"></div>`+
         `<div><span class="f" id="cq${n}" style="font-size:14px;display:block;margin-bottom:6px">Co pije?</span><div class="chips" role="radiogroup" aria-labelledby="cq${n}">`+
         DRINKS.map((d,i)=>`<input type="radio" name="cd${n}" id="cd${n}_${i}" value="${d}"><label for="cd${n}_${i}">${DLAB[d]}</label>`).join('')+`</div></div>`);
   $('companions').appendChild(box);
   const nm=box.querySelector('.c-name'); nm.value=data.name||'';
-  if(child) box.querySelector('.c-age').value=data.age||'';
-  else if(data.drink){ const r=box.querySelector(`input[value="${data.drink}"]`); if(r) r.checked=true; }
+  if(!child && data.drink){ const r=box.querySelector(`input[value="${data.drink}"]`); if(r) r.checked=true; }
   box.querySelector('.comp-del').onclick=()=>box.remove();
   if(!data.name) nm.focus();
 }
@@ -750,8 +750,7 @@ $('addChild').onclick=()=>addCompanion('child');
 function companions(){
   return [...document.querySelectorAll('#companions .comp')].map(b=>{
     const t=b.dataset.type, o={type:t,name:b.querySelector('.c-name').value.trim()};
-    if(t==='child') o.age=b.querySelector('.c-age').value.trim();
-    else { const c=b.querySelector('input[type=radio]:checked'); o.drink=c?c.value:''; }
+    if(t!=='child') { const c=b.querySelector('input[type=radio]:checked'); o.drink=c?c.value:''; }
     return o; });
 }
 form.querySelectorAll('input[name=att]').forEach(r=>r.addEventListener('change',()=>{
@@ -786,7 +785,7 @@ function asText(r){
   if(r.att!=='nie'){
     if(r.drink) lines.push(`Piję: ${r.drink}`);
     (r.companions||[]).forEach(c=>lines.push(c.type==='child'
-      ? `+ dziecko: ${c.name||'?'}${c.age?' ('+c.age+' l.)':''}`
+      ? `+ dziecko: ${c.name||'?'}`
       : `+ ${c.name||'?'}${c.drink?', pije: '+c.drink:''}`));
     lines.push(`Razem osób: ${1+(r.companions||[]).length}`);
     if(r.song) lines.push(`Piosenka: ${r.song}`);
@@ -1003,7 +1002,7 @@ form.addEventListener('submit',async e=>{
   try{ localStorage.setItem('rsvp', JSON.stringify(r)); }catch(_){}
   if(!canPost){ $('status').textContent='Skopiuj odpowiedź poniżej i wyślij nam ją.'; $('offline').scrollIntoView({behavior:'smooth',block:'center'}); return; }
   const btn=$('submit'); btn.disabled=true; $('status').textContent='Wysyłam…';
-  const body=new URLSearchParams({'form-name':'rsvp', name:r.name, att:ATT[r.att], people:1+r.companions.length, companions:r.companions.map(c=>c.type==='child'?`dziecko: ${c.name}${c.age?' ('+c.age+')':''}`:`${c.name}${c.drink?' – '+c.drink:''}`).join('; '),
+  const body=new URLSearchParams({'form-name':'rsvp', name:r.name, att:ATT[r.att], people:1+r.companions.length, companions:r.companions.map(c=>c.type==='child'?`dziecko: ${c.name}`:`${c.name}${c.drink?' – '+c.drink:''}`).join('; '),
     drink:r.drink, song:r.song, msg:r.msg});
   try{
     const res=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body.toString()});
