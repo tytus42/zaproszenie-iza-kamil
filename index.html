@@ -492,6 +492,27 @@
   @keyframes wiggle{0%,62%,100%{transform:none}70%{transform:translate(6px,-4px) rotate(-4deg)}80%{transform:translate(1px,-1px)}}
   .g-plug:focus-visible{outline:2px solid #38e8ff;outline-offset:6px;border-radius:12px}
   @media (prefers-reduced-motion:reduce){.gate{display:none!important}}
+
+  /* ===== SKALA TYPOGRAFICZNA (jedno źródło prawdy, ładowane na końcu) =====
+     Imiona 74 · Nagłówek sekcji 24 · Kluczowe informacje 22 · Tytuł karty 18 · Tekst 16 · Etykieta 16/600 · Przycisk 15/600 · Drobny 13 */
+  html body .letter .hi:not(#x):not(#y){font-size:24px!important;font-weight:700!important;line-height:1.3!important;color:#fff!important;text-align:left!important;margin:0 0 12px!important}
+  html body .letter p:not(.hi):not(#x){font-size:16px!important;font-weight:400!important;line-height:1.65!important}
+  html body h2:not(#x):not(#y){font-size:24px!important;font-weight:700!important;line-height:1.2!important;letter-spacing:.08em!important;text-transform:uppercase}
+  /* kluczowe informacje: biały tekst, poświata w kolorze sekcji */
+  html body .when-date:not(#x),html body .when-sub:not(#x),html body .place .hand:not(#x),html body #slub .hand:not(#x){
+    font-size:22px!important;font-weight:600!important;line-height:1.35!important;color:#fff!important;margin:0!important}
+  html body .when-date:not(#x),html body .when-sub:not(#x){text-shadow:0 0 8px rgba(178,107,255,.9),0 0 18px rgba(178,107,255,.5)!important}
+  html body .place .hand:not(#x){text-shadow:0 0 8px rgba(255,225,77,.85),0 0 18px rgba(255,225,77,.45)!important}
+  html body #slub .hand:not(#x){text-shadow:0 0 8px rgba(178,107,255,.9),0 0 18px rgba(178,107,255,.5)!important;margin-bottom:12px!important}
+  html body .tile h3:not(#x){font-size:18px!important;font-weight:700!important;line-height:1.25!important}
+  html body .tile p:not(#x),html body #slub p:not(#x),html body .sub:not(#x),html body #slub .card > div:not(.hand):not(#x){font-size:16px!important;font-weight:400!important;line-height:1.6!important}
+  html body #slub .card > div:not(.hand):not(#x){color:#f3eefa!important;margin:0 0 10px!important}
+  html body label.q:not(#x),html body .q:not(#x){font-size:16px!important;font-weight:600!important}
+  html body .chips label:not(#x){font-size:16px!important;font-weight:500!important}
+  html body .btn:not(#x),html body .ico-btn:not(#x),html body .add-btn:not(#x),html body .fab:not(#x){font-size:15px!important;font-weight:600!important}
+  html body .count small:not(#x),html body .note:not(#x),html body #rideNote:not(#x){font-size:13px!important}
+  html body footer .hand:not(#x):not(#y){font-size:26px!important;font-weight:700!important}
+  html body footer div:last-child:not(#x){font-size:13px!important}
 </style>
 </head>
 <body>
