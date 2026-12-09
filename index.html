@@ -524,22 +524,32 @@
   /* ikony: ślub (srebrna) i pożegnanie (różowa) */
   .slub-ico{width:64px;height:64px;margin:0 0 14px}
   .slub-ico svg,.foot-ico svg{width:100%;height:100%;overflow:visible}
-  .slub-ico svg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 10px rgba(210,214,235,.8))}
+  .slub-ico svg{filter:none}
   .foot-ico{width:72px;height:72px;margin:0 auto 10px}
-  .foot-ico svg{filter:drop-shadow(0 0 3px #ff3fa4) drop-shadow(0 0 10px #ff3fa4) drop-shadow(0 0 22px rgba(255,63,164,.6));animation:beat 1.8s ease-in-out infinite;transform-origin:50% 55%}
+  .foot-ico svg{filter:none;transform-origin:50% 55%}
   @media (prefers-reduced-motion:reduce){.foot-ico svg{animation:none}}
   html body .tile .ico svg.v32:not(#x){stroke-width:2.1}
 
   /* ===== Wszystkie ikony się rysują =====
      ikony liniowe: rysowanie kreski; ikony wypełnione: najpierw rysuje się kontur, potem wypełnienie */
-  .slub-ico{--c:#f2f2f8}.foot-ico{--c:#ffb3dc}
+  .slub-ico{--c:#dcdde8}.foot-ico{--c:#ff3fa4}
   html body svg.filled:not(#x) *{fill:var(--c);fill-opacity:0;stroke:var(--c);stroke-dasharray:1;stroke-dashoffset:1;stroke-linejoin:round}
   html body .tile .ico svg.filled:not(#x) *{stroke-width:1.1}
-  html body .slub-ico svg.filled:not(#x) *,html body .foot-ico svg.filled:not(#x) *{stroke-width:9}
-  html body .tile.in .ico svg.filled:not(#x) *,html body .card.in .slub-ico svg *,html body .foot-ico.in svg *{animation:drawLine 1.6s cubic-bezier(.6,.1,.3,1) forwards,fillIn .6s ease 1.3s forwards!important}
+  html body .slub-ico svg.filled:not(#x) *,html body .foot-ico svg.filled:not(#x) *{stroke-width:4}
+  html body .tile.in .ico svg.filled:not(#x) *,html body .card.in .slub-ico svg *,html body .foot-ico.in svg *{animation:drawLine 1.6s cubic-bezier(.6,.1,.3,1) forwards,fillIn 1s ease 1.3s forwards!important}
   @keyframes fillIn{to{fill-opacity:1}}
   html body .tile .ico svg.tie:not(#x){stroke-linecap:square}
   @media (prefers-reduced-motion:reduce){html body svg.filled:not(#x) *{fill-opacity:1;stroke-dashoffset:0}}
+
+  /* para młoda i serca: taka sama poświata jak ikony w kafelkach, narasta łagodnie */
+  html body .card.in .slub-ico svg:not(#x){animation:iconGlow 1.2s ease 1.3s forwards}
+  html body .foot-ico.in svg:not(#x){animation:iconGlow 1.2s ease 1.3s forwards,beat 1.8s ease-in-out 2.6s infinite}
+  @media (prefers-reduced-motion:reduce){html body .slub-ico svg:not(#x),html body .foot-ico svg:not(#x){animation:none;filter:drop-shadow(0 0 2px var(--c)) drop-shadow(0 0 8px var(--c))}}
+  @keyframes iconGlowSoft{to{filter:drop-shadow(0 0 2px var(--c)) drop-shadow(0 0 7px var(--c))}}
+  html body .card.in .slub-ico svg:not(#x){animation:iconGlowSoft 1.4s ease 1.3s forwards}
+  html body .foot-ico.in svg:not(#x){animation:iconGlowSoft 1.4s ease 1.3s forwards,beat 1.8s ease-in-out 2.8s infinite}
+  .slub-ico{--c:#c9cad8}
+  @keyframes fillIn{to{fill-opacity:.9}}
 </style>
 </head>
 <body>
