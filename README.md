@@ -4,5 +4,6 @@ Strona zaproszenia (jeden plik `index.html`, wszystko w środku: style, skrypty,
 
 Strona na żywo: https://tytus42.github.io/zaproszenie-iza-kamil/
 
-- `robots.txt` i `noindex` w stronie: Google jej nie indeksuje.
+- `noindex` w stronie: wyszukiwarki jej nie pokazują.
+- [DESIGN.md](DESIGN.md): zasady wyglądu (odstępy, tekst, kolory, ruch).
 - Formularz na GitHub Pages nie wysyła odpowiedzi na serwer. Gość dostaje przycisk „Skopiuj odpowiedź” i wysyła ją SMS-em lub na Messengerze. Docelowo odpowiedzi pójdą do arkusza Google.
