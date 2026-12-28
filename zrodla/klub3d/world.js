@@ -43,7 +43,7 @@ export function stations(scene){
     const Ln=N*sp+2; g.add(M(plane(Ln,th+.3),wl,[-tw-.12,th/2,-Ln/2],[0,Math.PI/2,0]),M(plane(Ln,th+.3),wl,[tw+.12,th/2,-Ln/2],[0,-Math.PI/2,0]),M(plane(tw*2+.3,Ln),wl,[0,th+.12,-Ln/2],[Math.PI/2,0,0]));
     const inner=new T.Group(); inner.add(...g.children.slice(-4)); g.add(inner);
     g.add(M(plane(2.6,2.6),mat('float d=length(v-.5)*2.;c=mix(VIO,PINK,.5+.5*sin(uT*.4))*exp(-d*d*5.)*1.6*uOpen;',{add:true}),[0,1.6,-Ln+.3]));
-    /* ściana LED nad wejściem: korektor w rytm muzyki */
+    /* ściana LED nad wejściem: słupki w rytm świateł */
     g.add(M(plane(9,5),mat(`vec2 q=vec2(P.x*3.6,(P.y-3.3)*7.);vec2 id=floor(q),f=abs(fract(q)-.5);float cx=abs(id.x+.5);float hh=(3.+9.*ns(vec2(cx*.55,uBar*1.0))+7.*uBeat*exp(-cx*.12))*(1.-cx*.028);float on=step(id.y,hh);float led=smoothstep(.46,.36,f.x)*smoothstep(.44,.3,f.y);c=mix(CYAN,mix(VIO,PINK,clamp(id.y/14.,0.,1.)),clamp(id.y/5.,0.,1.))*led*(on*1.1+.012)*step(0.,id.y)+vec3(.002);c*=uOpen;`),[0,5.6,-1.2])); inner.add(g.children[g.children.length-1]);
     /* zakurzone światło w szczelinie */
     floor(g,plane(26,54),mat(`float d=length(P-cp);c=wetf(P,d)*(1.-smoothstep(5.,30.,d)*.6);c+=vec3(.0025,.002,.004)*(.5+fbm(P.xz*3.));`,{fd:wet('1.2')}),[0,0,-18]);

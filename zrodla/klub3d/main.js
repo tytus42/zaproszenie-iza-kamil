@@ -2,7 +2,6 @@
 import * as T from 'three';
 import {stations} from './world.js';
 import {Glass} from './glass.js';
-import {Music} from './music.js';
 import {U,mat,clamp,mix,smooth} from './lib.js';
 
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -104,7 +103,6 @@ let lit=null; const lightsOn=()=>{ if(lit===null) lit=RM||!ready?-99:U.uT.value;
 window.klubParty=()=>{ U.uConf.value=U.uT.value; kick=2.2; };
 document.getElementById('a1').addEventListener('change',()=>window.klubParty());
 
-const music=new Music(document.getElementById('graj'));
 const glass=new Glass(R,TONE,mOut.uniforms.uExp);
 /* ---------- pętla ---------- */
 let last=0,vs=0,ly=scrollY,n=0,ball=0,acc=[],tried=0,fixed=false;
@@ -122,7 +120,7 @@ function frame(now){
 }
 function tick(dt){
   U.uT.value+=RM?0:dt; const t=U.uT.value;
-  const bt=music.beat(t); U.uBeat.value=RM?.3:Math.exp(-(bt%1)*4.2)*(music.on?1:.55); U.uBar.value=bt; kick*=Math.exp(-dt*2.2); U.uKick.value=kick;
+  const bt=t*122/60; U.uBeat.value=RM?.3:Math.exp(-(bt%1)*4.2)*.55; U.uBar.value=bt; kick*=Math.exp(-dt*2.2); U.uKick.value=kick;
   const y=scrollY; vs+=((y-ly)/Math.max(dt,.001)/900-vs)*Math.min(1,dt*6); ly=y; ball+=dt*(RM?0:.22+clamp(vs,-4,4)*.9); U.uBall.value=ball;
   follow(y,dt); ptr.sx+=(ptr.x-ptr.sx)*Math.min(1,dt*3); ptr.sy+=(ptr.y-ptr.sy)*Math.min(1,dt*3);
   A.copy(SL).sub(SP).normalize(); B.set(-A.z,0,A.x);
