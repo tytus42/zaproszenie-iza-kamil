@@ -47,9 +47,12 @@ function size(){
 let ready=false; const $=s=>document.querySelector(s); let keys=[];
 function route(){
   const vh=innerHeight, y=(s,f)=>{const e=$(s); if(!e) return 0; const r=e.getBoundingClientRect(); return r.top+scrollY+r.height*f;};
+  /* neon zawsze mieści się między napisem u góry a kartą z datą */
+  const it=$('#intro').getBoundingClientRect().top, H0=cv.clientHeight, a0=$('.kicker').getBoundingClientRect().bottom-it+10, b0=$('.facts').getBoundingClientRect().top-it-14, tf=Math.tan(cam.fov*Math.PI/360), px=Math.max(120,b0-a0);
+  const D0=Math.max(2.79*H0/(2*tf*px*.93),2.98*H0/(2*tf*Math.min(cv.clientWidth,900)*.88),4.6), y0=2.35+((a0+b0)/2-H0/2)/H0*2*tf*D0;
   const K=[]; const k=(at,zone,p,l,x)=>K.push({at:Math.max(0,at),zone,p,l,...x});
-  k(0,'znak',[0,1.75,6.3],[0,2.02,0],{open:0});
-  k(y('#intro',1)*.30,'znak',[0,1.75,5.6],[0,1.95,0],{open:.06});
+  k(0,'znak',[.1,1.75,D0],[.1,y0,0],{open:0});
+  k(y('#intro',1)*.30,'znak',[0,1.75,D0*.9],[0,(y0+1.95)/2,0],{open:.06});
   k(y('#hello',0)-vh*.25,'znak',[0,1.6,1.2],[0,1.6,-6],{open:1});
   k(y('#hello',.5)-vh*.5,'znak',[.2,1.5,-6],[0,1.6,-14],{open:1});
   k(y('#kiedy',.5)-vh*.5,'znak',[-.25,1.45,-14],[0,1.6,-22],{open:1});
@@ -138,5 +141,5 @@ function draw(){
 let rw=0; const re=()=>{ if(cv.clientWidth!==rw){ rw=cv.clientWidth; size(); } route(); };
 addEventListener('resize',re); new ResizeObserver(()=>route()).observe(document.body); addEventListener('load',route);
 Promise.all([W.ready,document.fonts?document.fonts.ready:0]).then(()=>{ rw=cv.clientWidth; if(!size()){ const o=new ResizeObserver(()=>{ if(size()){ o.disconnect(); go(); } }); o.observe(cv); } else go(); });
-function go(){ route(); ready=true; U.uT.value=3;  tick(.016); document.documentElement.classList.add('gotowe'); requestAnimationFrame(t=>{last=t;frame(t);}); }
+function go(){ route(); ready=true; U.uT.value=3; if(!RM&&scrollY<innerHeight*.5) lit=U.uT.value-.1;  tick(.016); document.documentElement.classList.add('gotowe'); requestAnimationFrame(t=>{last=t;frame(t);}); }
 window.__k={tick,keys:()=>keys,U,get scale(){return scale},set scale(v){scale=v;size();}};

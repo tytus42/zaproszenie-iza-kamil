@@ -164,7 +164,13 @@ html{background:#06040a} body{background:transparent;overflow-x:clip}
 .gotowe #scena{opacity:1}
 .page{background:transparent}
 .intro .kicker{text-shadow:0 0 10px #06040a}
-.intro.on .kicker,.intro.on .facts,.intro.on .cta{transition:opacity .7s 2.4s}
+/* bez wtyczki: neon zapala się sam, treść wchodzi zaraz po nim */
+.intro.on .kicker,.intro.on .facts,.intro.on .cta{transition:none;animation:pokaz .7s .8s both}
+@keyframes pokaz{from{opacity:0}}
+.count{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.22);text-align:center}
+.count b,.intro .facts .count b{display:block;font-size:min(1.625rem,6.6cqi);line-height:1.15;font-variant-numeric:tabular-nums}
+.count small{display:block;font-size:max(12px,min(.8125rem,3.4cqi));line-height:1.4;font-weight:600}
+.count-done{margin-top:12px;font-weight:700}
 main section{padding-left:16px;padding-right:16px}
 .pane{--veil:.30}
 #hello{padding-top:62vh;padding-top:62svh}
@@ -184,7 +190,7 @@ main section{padding-left:16px;padding-right:16px}
 #slub{padding-top:56vh;padding-top:56svh}
 footer{padding-top:105vh;padding-top:105svh}
 .bye{text-shadow:0 0 14px #06040a}
-.play{position:fixed;z-index:30;right:max(16px,calc(50% - 224px));top:calc(var(--safe-t) + 14px);width:48px;height:48px;padding:0;border-radius:50%;color:#fff;cursor:pointer;display:grid;place-items:center;transition:opacity .6s 2.6s}
+.play{position:fixed;z-index:30;right:max(16px,calc(50% - 224px));top:calc(var(--safe-t) + 14px);width:48px;height:48px;padding:0;border-radius:50%;color:#fff;cursor:pointer;display:grid;place-items:center;animation:pokaz .7s .8s both}
 .play.glass{position:fixed}
 .locked .play{opacity:0;pointer-events:none;transition:none}
 .play .eq{display:flex;align-items:flex-end;gap:3px;height:18px}
@@ -204,30 +210,14 @@ footer{padding-top:105vh;padding-top:105svh}
 </style>
 </head>
 <body>
-<script>try{if(!sessionStorage.getItem("lit-klub3d")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("locked")}catch(e){}</script>
-<div id="gate" class="gate" aria-hidden="false">
-  <svg class="gate-cable" id="gateCable" aria-hidden="true"><path id="cablePath" d=""/></svg>
-  <div class="g-socket" id="gSocket" aria-hidden="true">
-    <svg viewBox="0 0 64 64"><rect class="plate" x="3" y="3" width="58" height="58" rx="16"/><circle class="cup" cx="32" cy="32" r="20"/>
-    <circle class="hole" cx="23" cy="32" r="3.5"/><circle class="hole" cx="41" cy="32" r="3.5"/><path class="earth" d="M32 14v6"/></svg>
-  </div>
-  <button type="button" id="gPlug" class="g-plug" aria-label="Włóż wtyczkę do gniazdka, żeby otworzyć zaproszenie">
-    <svg viewBox="0 0 74 40" aria-hidden="true">
-      <rect class="pin" x="54" y="11" width="18" height="5" rx="2.5"/><rect class="pin" x="54" y="24" width="18" height="5" rx="2.5"/>
-      <path class="body" d="M8 6h34a12 12 0 0 1 12 12v4a12 12 0 0 1-12 12H8a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4z"/>
-      <path class="grip" d="M18 13v14M26 13v14M34 13v14"/>
-    </svg>
-  </button>
-</div>
 <canvas id="scena" aria-hidden="true"></canvas>
 <button type="button" id="graj" class="play glass" aria-pressed="false" aria-label="Włącz muzykę"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
 <div class="page">
 <header id="intro" class="intro off">
   <h1 class="sr"><span id="n1">Iza</span> & <span id="n2">Kamil</span></h1>
   <p class="kicker">weselna domóweczka</p>
-  <p class="facts pane glass"><b>19&nbsp;czerwca 2027</b><br>sobota, od 18:00 do rana<br>ul.&nbsp;Kolejowa 163D, Dziekanów Leśny</p>
+  <div class="facts pane glass"><p><b>19&nbsp;czerwca 2027</b><br>sobota, od 18:00 do rana<br>ul.&nbsp;Kolejowa 163D, Dziekanów Leśny</p><div id="countdown" class="count" role="timer" aria-label="Czas do imprezy"></div></div>
   <a href="#rsvp" class="cta glass">Potwierdź obecność</a>
-  <div id="countdown" hidden></div>
 </header>
 <a href="#rsvp" id="fab" class="fab glass">Potwierdź obecność</a>
 <main>
@@ -586,60 +576,6 @@ function ics(e,uid){
 (function(){
   if(Date.now()>new Date(CFG.deadline).getTime()) $('lateNote').hidden=false;
 })();
-/* ====== Brama: wtyczka do gniazdka ====== */
-(function(){
-  const gate=$('gate'), root=document.documentElement;
-  if(!root.classList.contains('locked')){ gate.classList.add('gone'); return; }
-  const plug=$('gPlug'), sock=$('gSocket'), path=$('cablePath');
-  const PW=110, PH=60, TIP=107, PINY=30, SW=96;
-  let W,H,sx,sy,px,py,start=null,moved=false,done=false;
-  gate.classList.add('idle');
-  function layout(){
-    W=innerWidth; H=innerHeight;
-    sx=W/2 - SW/2 + 34; sy=Math.min(H-190,Math.max(H*.665-SW/2,Math.min(W,480)*1.115+12));                 // gniazdko na środku (lekko w prawo, bo wtyczka wchodzi z lewej)
-    sock.style.transform=`translate(${sx}px,${sy}px)`;
-    if(px===undefined||done){ if(done){ dock(false); return; } px=Math.max(16,W/2-PW-60); py=Math.min(H-76,sy+SW+44); }
-    draw();
-  }
-  function dockPos(){ return {x:sx+SW/2-124*PW/110, y:sy+SW/2-PINY}; }
-  function draw(){
-    plug.style.transform=`translate(${px}px,${py}px)`;
-    const tx=px+6, ty=py+PH/2;                               // tył wtyczki
-    const ax=-30, ay=H+30;                                    // kabel wychodzi z lewego dolnego rogu
-    const sag=Math.min(260, Math.hypot(tx-ax,ty-ay)*.45);
-    path.setAttribute('d',`M${ax},${ay} C${ax+sag*.6},${ay-sag*.2} ${tx-sag},${ty+sag*.5} ${tx},${ty}`);
-    const tipx=px+TIP, tipy=py+PINY, cx=sx+SW/2-14, cy=sy+SW/2;
-    sock.classList.toggle('near', !done && Math.hypot(tipx-cx,tipy-cy)<70);
-    return Math.hypot(tipx-cx,tipy-cy);
-  }
-  function animateTo(x,y,ms,cb){
-    const x0=px,y0=py,t0=performance.now();
-    (function f(t){ const k=Math.min(1,(t-t0)/ms), e=1-Math.pow(1-k,3); px=x0+(x-x0)*e; py=y0+(y-y0)*e; draw(); if(k<1) requestAnimationFrame(f); else cb&&cb(); })(t0);
-  }
-  function dock(anim){ const d=dockPos(); if(anim) animateTo(d.x,d.y,260,afterDock); else { px=d.x; py=d.y; draw(); } }
-  function afterDock(){
-    gate.classList.add('plugged');
-    const r=sock.getBoundingClientRect(); confetti(r.left+r.width*.3, r.top+r.height/2, 30);
-    try{ navigator.vibrate && navigator.vibrate([10,40,18]); }catch(e){}
-    setTimeout(()=>{ gate.classList.add('away'); window.turnOnNeon&&window.turnOnNeon(true); }, 650);
-    setTimeout(()=>{ gate.classList.add('gone'); gate.setAttribute('aria-hidden','true'); }, 1700);
-  }
-  function connect(){ if(done) return; done=true; gate.classList.remove('idle'); dock(true); }
-  plug.addEventListener('pointerdown',e=>{ if(done) return; e.preventDefault(); gate.classList.remove('idle');
-    start={mx:e.clientX,my:e.clientY,x:px,y:py}; moved=false; plug.setPointerCapture(e.pointerId); plug.classList.add('grab'); });
-  plug.addEventListener('pointermove',e=>{ if(!start) return; const dx=e.clientX-start.mx, dy=e.clientY-start.my;
-    if(Math.hypot(dx,dy)>5) moved=true;
-    px=Math.max(-40,Math.min(W-PW+40,start.x+dx)); py=Math.max(-10,Math.min(H-PH+10,start.y+dy));
-    if(draw()<38) { start=null; plug.classList.remove('grab'); connect(); } });
-  const up=()=>{ if(!start) return; start=null; plug.classList.remove('grab');
-    if(!moved) connect(); else if(draw()<70) connect(); };
-  plug.addEventListener('pointerup',up);
-  plug.addEventListener('pointercancel',()=>{ start=null; plug.classList.remove('grab'); });
-  plug.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); connect(); } });
-  addEventListener('resize',layout);
-  layout();
-})();
-
 /* ====== Wysyłka ======
    Na Netlify odpowiedź trafia do zakładki Forms.
    Otwarta jako plik (albo gdy wysyłka się nie uda): gość kopiuje odpowiedź i wysyła ją Wam. */
