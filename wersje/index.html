@@ -23,15 +23,15 @@ iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 </head>
 <body>
 <nav aria-label="Wersja zaproszenia">
-<button type="button" data-v="klub">Klub</button><button type="button" data-v="plakat">Plakat</button><button type="button" data-v="obecna">Obecna</button>
+<button type="button" data-v="klub3d">Klub 3D</button><button type="button" data-v="klub">Klub</button><button type="button" data-v="plakat">Plakat</button><button type="button" data-v="obecna">Obecna</button>
 <button type="button" id="again" aria-label="Pokaż tę wersję od początku"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
 </nav>
 <main></main>
 <script>
-const V={klub:['../klub/','lit-klub'],plakat:['../plakat/','lit-plakat'],obecna:['../','lit']}, frames={}, box=document.querySelector('main');
+const V={klub3d:['../klub3d/','lit-klub3d'],klub:['../klub/','lit-klub'],plakat:['../plakat/','lit-plakat'],obecna:['../','lit']}, frames={}, box=document.querySelector('main');
 let cur;
 function show(v){
-  if(!V[v]) v='klub'; cur=v;
+  if(!V[v]) v='klub3d'; cur=v;
   if(!frames[v]){ const f=document.createElement('iframe'); f.title='Wersja: '+v; f.allow='clipboard-write'; f.src=V[v][0]; box.appendChild(f); frames[v]=f; }
   for(const k in frames) frames[k].hidden=k!==v;
   document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
