@@ -140,7 +140,8 @@ footer{position:relative;text-align:center;padding-bottom:calc(var(--safe-b) + v
 .chips input:checked+label.glass.gl{background:transparent}
 .add-btn.glass{border:0;border-radius:999px;color:#fff}
 .intro{gap:12px;padding-left:16px;padding-right:16px}
-.intro .facts.pane{padding:16px 20px;text-shadow:none}
+.intro .facts.pane{padding:16px 20px;font-size:min(1.0625rem,4.2cqi);text-shadow:none}
+@media (max-height:600px){.intro .facts.pane{padding:12px 20px}}
 .intro.on .facts,.intro.on .cta{transition:opacity .6s 1.5s,transform .25s var(--ease)}
 .lit-bg{position:relative;isolation:isolate;overflow:hidden;margin-top:var(--s6);padding:var(--s7) 16px var(--s8);display:grid;gap:var(--s6)}
 .lit-bg .pane{padding:20px}
