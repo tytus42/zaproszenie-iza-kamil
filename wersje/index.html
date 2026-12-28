@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="robots" content="noindex, nofollow">
+<title>Wersje zaproszenia</title>
+<style>
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden}
+body{display:flex;flex-direction:column;height:100vh;height:100dvh;background:#fff;color:#17171a;font:600 15px/1.25 system-ui,sans-serif}
+nav{display:flex;gap:4px;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 4px) 8px 4px;border-bottom:1px solid #d5d5db}
+button{flex:1 1 0;min-height:44px;padding:0 4px;border:0;border-radius:10px;background:transparent;color:inherit;font:inherit;cursor:pointer}
+button[aria-pressed=true]{background:#17171a;color:#fff}
+button:focus-visible{outline:2px solid #1f5fd0;outline-offset:1px}
+#again{flex:0 0 44px;display:grid;place-items:center;padding:0}
+#again svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+main{position:relative;flex:1;min-height:0}
+iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<nav aria-label="Wersja zaproszenia">
+<button type="button" data-v="klub">Klub</button><button type="button" data-v="plakat">Plakat</button><button type="button" data-v="obecna">Obecna</button>
+<button type="button" id="again" aria-label="Pokaż tę wersję od początku"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
+</nav>
+<main></main>
+<script>
+const V={klub:['../klub/','lit-klub'],plakat:['../plakat/','lit-plakat'],obecna:['../','lit']}, frames={}, box=document.querySelector('main');
+let cur;
+function show(v){
+  if(!V[v]) v='klub'; cur=v;
+  if(!frames[v]){ const f=document.createElement('iframe'); f.title='Wersja: '+v; f.allow='clipboard-write'; f.src=V[v][0]; box.appendChild(f); frames[v]=f; }
+  for(const k in frames) frames[k].hidden=k!==v;
+  document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
+  history.replaceState(null,'','#'+v);
+}
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>show(b.dataset.v));
+document.getElementById('again').onclick=()=>{ try{ sessionStorage.removeItem(V[cur][1]); }catch(e){} frames[cur].remove(); delete frames[cur]; show(cur); };
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
+</script>
+</body>
+</html>
